@@ -1,4 +1,4 @@
-import { getGuestAndMessages } from "./guests.js";
+import { getGuestAndMessages, removeGuest } from "./guests.js";
 import type { GuestAndMessage } from "./main.js";
 
 export function createMessage(guest: GuestAndMessage): HTMLLIElement {
@@ -21,8 +21,9 @@ export function createMessage(guest: GuestAndMessage): HTMLLIElement {
     createdAt.classList.add("entry-date");
 
     const formattedDate = new Date(guest.createdAt).toLocaleDateString("sv-SE");
+    const formattedTime = new Date(guest.createdAt).toLocaleTimeString();
     createdAt.dateTime = formattedDate;
-    createdAt.textContent = formattedDate;
+    createdAt.textContent = `Created ${formattedDate} at ${formattedTime}`;
 
     guestCard.append(header, content, author, createdAt);
 
@@ -32,22 +33,37 @@ export function createMessage(guest: GuestAndMessage): HTMLLIElement {
 
     guestCard.append(message);
 
+        // Skapa Delete button
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+
+    deleteButton.classList.add("button", "button-danger");
+
+    deleteButton.addEventListener("click", () => {
+        removeGuest(guest.id);
+        renderApp();
+    });
+
+    guestCard.append(deleteButton);
+
     return guestCard;
 }
 
 //Skriver ut korten
 export function renderGuests(guestList: GuestAndMessage[]): void {
     const guestListElement = document.querySelector("#entry-list");
-  
+    const noOfGuestsText = document.querySelector("#entry-count");
     const emptyState = document.querySelector<HTMLElement>("#empty-state");
 
-    if (guestListElement && emptyState) {
+    if (guestListElement && emptyState && noOfGuestsText) {
     
     guestListElement.replaceChildren();
-    const noOfGuest = guestList.length;
-    if (noOfGuest !== 0) {
-        emptyState.hidden =  true;
-    }
+    const noOfGuests = guestList.length;
+    if (noOfGuests !== 0) {emptyState.hidden =  true;}
+    else { emptyState.hidden = false; }
+
+    noOfGuestsText.textContent = String(noOfGuests);
 
     guestList.forEach((guest) => {
         const guestCard = createMessage(guest);

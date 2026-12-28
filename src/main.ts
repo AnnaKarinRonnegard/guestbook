@@ -9,6 +9,8 @@ export interface GuestAndMessage {
     createdAt: string
 }
 
-addGuest("Anna","Karin")
+addGuest("Anna","Karin");
+addGuest("Anna2","Karin2");
+addGuest("Anna3","Karin3");
 renderApp();
 
