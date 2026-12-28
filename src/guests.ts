@@ -17,7 +17,5 @@ export function removeGuest(id: string) {
         console.log("No guest found!")
         return
     }
-    const guestToRemove = guestMessages[index].name;
     guestMessages.splice(index, 1);
-    console.log(`Task removed: ${guestToRemove}`);
 }
