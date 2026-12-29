@@ -1,4 +1,4 @@
-import type { GuestAndMessage } from "./main";
+import type { GuestAndMessage } from "./types.js";
 
 export const guestMessages: GuestAndMessage[] = [];
 

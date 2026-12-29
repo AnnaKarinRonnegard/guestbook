@@ -1,5 +1,5 @@
 import { getGuestAndMessages, removeGuest } from "./guests.js";
-import type { GuestAndMessage } from "./main.js";
+import type { GuestAndMessage } from "./types.js";
 
 export function createMessage(guest: GuestAndMessage): HTMLLIElement {
     const guestCard = document.createElement("li");
@@ -33,7 +33,7 @@ export function createMessage(guest: GuestAndMessage): HTMLLIElement {
 
     guestCard.append(message);
 
-        // Skapa Delete button
+    // Skapa Delete button
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.textContent = "Delete";
@@ -50,7 +50,7 @@ export function createMessage(guest: GuestAndMessage): HTMLLIElement {
     return guestCard;
 }
 
-//Skriver ut korten
+//Skriver ut i gästboken
 export function renderGuests(guestList: GuestAndMessage[]): void {
     const guestListElement = document.querySelector("#entry-list");
     const noOfGuestsText = document.querySelector("#entry-count");

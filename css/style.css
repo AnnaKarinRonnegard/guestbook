@@ -27,6 +27,8 @@ textarea { resize: vertical; }
 [aria-invalid="true"] { border-color: #b42318; }
 .form-error { color: #a32119; font-size: .9rem; }
 .form-error:empty { display: none; }
+.message-length { color: #37644e; }
+.message-length:empty { display: none; }
 .button { cursor: pointer; border: 1px solid transparent; border-radius: .5rem; padding: .65rem 1rem; font-weight: 600; }
 .button-primary { justify-self: start; color: white; background: #245c43; }
 .button-primary:hover { background: #194632; }
