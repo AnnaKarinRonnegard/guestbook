@@ -50,7 +50,7 @@ export function initilizeFormEvents(): void {
     });
 
     if (nameInput) {    
-        nameInput.addEventListener("input", () => {
+        nameInput.addEventListener("beforeinput", (event) => {
 
         showFormError("");
         appendInput();
@@ -61,35 +61,30 @@ export function initilizeFormEvents(): void {
         }
         
         const writtenNameLength = nameInput.value.trim().length;
-        if (writtenNameLength < 50 ) {
-            nameInput.disabled = false;
-            formNameText.textContent = "";
-        }
-        else {
-            nameInput.disabled = true;
+        if (writtenNameLength >= 50 ) {
             formNameText.textContent = "Name have reached max length (50 characters).";
-        }
+            if (event.inputType !== 'deleteContentBackward' && event.inputType !== 'deleteContentForward') {
+                event.preventDefault();
+            }
+            }
+            else {
+                formNameText.textContent = "";
+            }
         });
     }
 
     if (messageInput) {    
-        messageInput.addEventListener("input", () => {
+        messageInput.addEventListener("beforeinput", (event) => {
 
         showFormError("");
         appendInput();
 
-        if (nameInput) {
-            if (nameInput.disabled) {
-                formNameText.textContent = "Name have reached max length (50 characters).";
-            }
-        }
         const writtenMessageLength = messageInput.value.length;
         formMessageText.textContent = (`${writtenMessageLength} / 400`);
-        if (writtenMessageLength < 400 ) {
-            messageInput.disabled = false;
-        }
-        else {
-            messageInput.disabled = true;
+        if (writtenMessageLength >= 400 ) {
+            if (event.inputType !== 'deleteContentBackward' && event.inputType !== 'deleteContentForward') {
+                event.preventDefault();
+            }
         }
         });
     }
