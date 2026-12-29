@@ -60,7 +60,7 @@ export function initilizeFormEvents(): void {
             formMessageText.textContent = (`${writtenMessageLength} / 400`);
         }
         
-        const writtenNameLength = nameInput.value.length;
+        const writtenNameLength = nameInput.value.trim().length;
         if (writtenNameLength < 50 ) {
             nameInput.disabled = false;
             formNameText.textContent = "";
