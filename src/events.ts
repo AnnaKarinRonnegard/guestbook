@@ -10,28 +10,50 @@ export function showFormError(message: string): void {
 }
 
 export function initilizeFormEvents(): void {
-
+    
     const form = document.querySelector<HTMLFormElement>("#guestbook-form");
     const nameInput = document.querySelector<HTMLInputElement>("#name");
     const messageInput = document.querySelector<HTMLTextAreaElement>("#message");
 
     const formError = document.querySelector("#form-error");
+
     const formMessageText = document.createElement("p");
     formMessageText.classList.add("message-length");
+
     const formNameText = document.createElement("p");
-    formNameText.classList.add("form-error");
+    formNameText.classList.add("message-length");
+
+    const clearButtondiv = document.createElement("div");
+
+    const clearButton = document.createElement("button");
+    clearButton.type = "button";
+    clearButton.textContent = "Clear";
+
+    clearButtondiv.append(clearButton);
     
-    function appendInputCheckText() {
+   function appendInput() {
         if (formError) {
-            formError.append(formMessageText);
-            formError.append(formNameText);
+            formError.append(formMessageText, formNameText, clearButtondiv);
         }
     }
 
+    clearButton.addEventListener("click", () => {
+        if (nameInput && messageInput) {
+            showFormError("");
+            messageInput.disabled = false;
+            nameInput.disabled = false;
+            nameInput.value = "";
+            messageInput.value = "";
+            formMessageText.textContent = (`0 / 400`);
+            formNameText.textContent = "";
+        }
+    });
+
     if (nameInput) {    
         nameInput.addEventListener("input", () => {
+
         showFormError("");
-        appendInputCheckText();
+        appendInput();
         
         if (messageInput) {
             const writtenMessageLength = messageInput.value.length;
@@ -39,13 +61,13 @@ export function initilizeFormEvents(): void {
         }
         
         const writtenNameLength = nameInput.value.length;
-        if (writtenNameLength <= 50 ) {
+        if (writtenNameLength < 50 ) {
             nameInput.disabled = false;
             formNameText.textContent = "";
         }
         else {
             nameInput.disabled = true;
-            formNameText.textContent = "Name can be max 50 characters";
+            formNameText.textContent = "Name have reached max length (50 characters).";
         }
         });
     }
@@ -54,11 +76,11 @@ export function initilizeFormEvents(): void {
         messageInput.addEventListener("input", () => {
 
         showFormError("");
-        appendInputCheckText();
+        appendInput();
 
         if (nameInput) {
             if (nameInput.disabled) {
-                formNameText.textContent = "Name can be max 50 characters";
+                formNameText.textContent = "Name have reached max length (50 characters).";
             }
         }
         const writtenMessageLength = messageInput.value.length;
@@ -74,8 +96,8 @@ export function initilizeFormEvents(): void {
 
     if (form && nameInput && messageInput) {
         form.addEventListener("submit", (event) => {
-            event.preventDefault();
 
+            event.preventDefault();
             // Tar bort tidigare meddelande
             showFormError("");
 
@@ -85,6 +107,7 @@ export function initilizeFormEvents(): void {
 
             if (name === "") {
                 showFormError("Name cant be empty!");
+                appendInput();
                 nameInput.disabled = false;
                 nameInput.value = "";
                 return
@@ -92,6 +115,7 @@ export function initilizeFormEvents(): void {
 
             if (message === "") {
                 showFormError("The message cant be empty!");
+                appendInput();
                 messageInput.disabled = false;
                 messageInput.value = "";
                 return
@@ -103,6 +127,6 @@ export function initilizeFormEvents(): void {
             nameInput.value = "";
             messageInput.value = "";
             renderApp();
-        })
+        });
     }
 }
