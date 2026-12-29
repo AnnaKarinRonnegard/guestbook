@@ -1,7 +1,7 @@
 import { renderApp } from "./render.js";
 import { addGuest } from "./guests.js";
 
-export function showFormError(message: string): void {
+function showFormError(message: string): void {
     const formError = document.querySelector("#form-error");
 
     if (formError) {

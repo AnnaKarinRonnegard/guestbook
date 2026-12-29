@@ -1,7 +1,7 @@
 import { getGuestAndMessages, removeGuest } from "./guests.js";
 import type { GuestAndMessage } from "./types.js";
 
-export function createMessage(guest: GuestAndMessage): HTMLLIElement {
+function createMessage(guest: GuestAndMessage): HTMLLIElement {
     const guestCard = document.createElement("li");
 
     guestCard.classList.add("entry");
@@ -51,7 +51,7 @@ export function createMessage(guest: GuestAndMessage): HTMLLIElement {
 }
 
 //Skriver ut i gästboken
-export function renderGuests(guestList: GuestAndMessage[]): void {
+function renderGuests(guestList: GuestAndMessage[]): void {
     const guestListElement = document.querySelector("#entry-list");
     const noOfGuestsText = document.querySelector("#entry-count");
     const emptyState = document.querySelector<HTMLElement>("#empty-state");
