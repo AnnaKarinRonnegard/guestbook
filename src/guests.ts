@@ -1,4 +1,6 @@
 import type { GuestAndMessage } from "./types.js";
+import { saveGuestbook, loadGuestbook } from "./storage.js";
+import { showFormError } from "./events.js";
 
 export const guestMessages: GuestAndMessage[] = [];
 
@@ -9,6 +11,7 @@ export function getGuestAndMessages(): GuestAndMessage[] {
 export function addGuest(name: string, message: string): void {
     const guestMessage: GuestAndMessage = { id: crypto.randomUUID(), name, message, createdAt: new Date().toString() };
     guestMessages.push(guestMessage);
+    saveGuestbook();
 }
 
 export function removeGuest(id: string) {
@@ -18,4 +21,9 @@ export function removeGuest(id: string) {
         return
     }
     guestMessages.splice(index, 1);
+    saveGuestbook()
+}
+
+export function initilizeGuestbook() {
+    guestMessages.push(...loadGuestbook());
 }

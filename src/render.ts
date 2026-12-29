@@ -58,21 +58,20 @@ function renderGuests(guestList: GuestAndMessage[]): void {
 
     if (guestListElement && emptyState && noOfGuestsText) {
     
-    guestListElement.replaceChildren();
-    const noOfGuests = guestList.length;
-    if (noOfGuests !== 0) {emptyState.hidden =  true;}
-    else { emptyState.hidden = false; }
+        guestListElement.replaceChildren();
+        const noOfGuests = guestList.length;
+        if (noOfGuests !== 0) {emptyState.hidden =  true;}
+        else { emptyState.hidden = false; }
 
-    noOfGuestsText.textContent = String(noOfGuests);
+        noOfGuestsText.textContent = String(noOfGuests);
 
-    guestList.forEach((guest) => {
-        const guestCard = createMessage(guest);
-        guestListElement.append(guestCard);
-    })
-}
+        guestList.forEach((guest) => {
+            const guestCard = createMessage(guest);
+            guestListElement.append(guestCard);
+        })
+    }
 }
 
 export function renderApp() {
     renderGuests(getGuestAndMessages());
 }
-
