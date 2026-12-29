@@ -41,17 +41,23 @@ export function initilizeFormEvents(): void {
         }
         else {
             nameInput.disabled = true;
-            formNameLength.textContent = "Name can be max 50 characters!";
+            formNameLength.textContent = "Name can be max 50 characters";
         }
         });
     }
 
     if (messageInput) {    
         messageInput.addEventListener("input", () => {
+
         showFormError("");
         if (formError) {
             formError.append(formMessageLength);
             formError.append(formNameLength);
+        }
+        if (nameInput) {
+            if (nameInput.disabled) {
+                formNameLength.textContent = "Name can be max 50 characters";
+            }
         }
         const writtenMessageLength = messageInput.value.length;
         formMessageLength.textContent = (`${writtenMessageLength} / 400`);
