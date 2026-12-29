@@ -16,32 +16,36 @@ export function initilizeFormEvents(): void {
     const messageInput = document.querySelector<HTMLTextAreaElement>("#message");
 
     const formError = document.querySelector("#form-error");
-    const formMessageLength = document.createElement("p");
-    formMessageLength.classList.add("message-length");
-    const formNameLength = document.createElement("p");
-    formNameLength.classList.add("form-error");
+    const formMessageText = document.createElement("p");
+    formMessageText.classList.add("message-length");
+    const formNameText = document.createElement("p");
+    formNameText.classList.add("form-error");
     
+    function appendInputCheckText() {
+        if (formError) {
+            formError.append(formMessageText);
+            formError.append(formNameText);
+        }
+    }
+
     if (nameInput) {    
         nameInput.addEventListener("input", () => {
         showFormError("");
-        if (formError) {
-            formError.append(formMessageLength);
-            formError.append(formNameLength);
-        }
+        appendInputCheckText();
         
         if (messageInput) {
             const writtenMessageLength = messageInput.value.length;
-            formMessageLength.textContent = (`${writtenMessageLength} / 400`);
+            formMessageText.textContent = (`${writtenMessageLength} / 400`);
         }
         
         const writtenNameLength = nameInput.value.length;
         if (writtenNameLength <= 50 ) {
             nameInput.disabled = false;
-            formNameLength.textContent = "";
+            formNameText.textContent = "";
         }
         else {
             nameInput.disabled = true;
-            formNameLength.textContent = "Name can be max 50 characters";
+            formNameText.textContent = "Name can be max 50 characters";
         }
         });
     }
@@ -50,17 +54,15 @@ export function initilizeFormEvents(): void {
         messageInput.addEventListener("input", () => {
 
         showFormError("");
-        if (formError) {
-            formError.append(formMessageLength);
-            formError.append(formNameLength);
-        }
+        appendInputCheckText();
+
         if (nameInput) {
             if (nameInput.disabled) {
-                formNameLength.textContent = "Name can be max 50 characters";
+                formNameText.textContent = "Name can be max 50 characters";
             }
         }
         const writtenMessageLength = messageInput.value.length;
-        formMessageLength.textContent = (`${writtenMessageLength} / 400`);
+        formMessageText.textContent = (`${writtenMessageLength} / 400`);
         if (writtenMessageLength < 400 ) {
             messageInput.disabled = false;
         }
@@ -74,9 +76,8 @@ export function initilizeFormEvents(): void {
         form.addEventListener("submit", (event) => {
             event.preventDefault();
 
-            // Tar bort tidigare meddelanden
+            // Tar bort tidigare meddelande
             showFormError("");
-            formNameLength.textContent = "";
 
             // Läser in från formuläret
             const name = nameInput.value.trim();
