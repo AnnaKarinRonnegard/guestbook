@@ -44,6 +44,8 @@ export function initilizeFormEvents(): void {
             nameInput.disabled = false;
             nameInput.value = "";
             messageInput.value = "";
+            formNameText.textContent = "";
+            formMessageText.textContent = (`0 / 400`);
         }
     });
 
