@@ -44,8 +44,6 @@ export function initilizeFormEvents(): void {
             nameInput.disabled = false;
             nameInput.value = "";
             messageInput.value = "";
-            formMessageText.textContent = (`0 / 400`);
-            formNameText.textContent = "";
         }
     });
 
@@ -57,13 +55,13 @@ export function initilizeFormEvents(): void {
         
         if (messageInput) {
             const writtenMessageLength = messageInput.value.length;
-            formMessageText.textContent = (`${writtenMessageLength} / 400`);
+            formMessageText.textContent = (`${writtenMessageLength + 1} / 400`);
         }
         
         const writtenNameLength = nameInput.value.trim().length;
         if (writtenNameLength >= 50 ) {
             formNameText.textContent = "Name have reached max length (50 characters).";
-            if (event.inputType !== 'deleteContentBackward' && event.inputType !== 'deleteContentForward') {
+            if (!event.inputType.startsWith("delete")) {
                 event.preventDefault();
             }
             }
@@ -80,9 +78,9 @@ export function initilizeFormEvents(): void {
         appendInput();
 
         const writtenMessageLength = messageInput.value.length;
-        formMessageText.textContent = (`${writtenMessageLength} / 400`);
-        if (writtenMessageLength >= 400 ) {
-            if (event.inputType !== 'deleteContentBackward' && event.inputType !== 'deleteContentForward') {
+        formMessageText.textContent = (`${writtenMessageLength + 1} / 400`);
+        if (writtenMessageLength >= 399 ) {
+            if (!event.inputType.startsWith("delete")) {
                 event.preventDefault();
             }
         }
@@ -93,6 +91,7 @@ export function initilizeFormEvents(): void {
         form.addEventListener("submit", (event) => {
 
             event.preventDefault();
+
             // Tar bort tidigare meddelande
             showFormError("");
 
