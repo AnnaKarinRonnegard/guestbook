@@ -104,7 +104,6 @@ export function initilizeFormEvents(): void {
             if (name === "") {
                 showFormError("Name cant be empty!");
                 appendInput();
-                nameInput.disabled = false;
                 nameInput.value = "";
                 return
             }
@@ -112,14 +111,11 @@ export function initilizeFormEvents(): void {
             if (message === "") {
                 showFormError("The message cant be empty!");
                 appendInput();
-                messageInput.disabled = false;
                 messageInput.value = "";
                 return
             }
 
             const guest = addGuest(name, message);
-            messageInput.disabled = false;
-            nameInput.disabled = false;
             nameInput.value = "";
             messageInput.value = "";
             renderApp();
